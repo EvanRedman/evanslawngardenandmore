@@ -1,6 +1,6 @@
-import heroImage from "../assets/glacier.jpg";
-import aboutUs from "../assets/evan.jpg";
-import ferns from "../assets/ferns.jpg";
+import heroImage from "../assets/glacier.webp";
+import aboutUs from "../assets/evan.webp";
+import ferns from "../assets/ferns.webp";
 
 import {
     Sprout,

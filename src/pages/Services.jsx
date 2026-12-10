@@ -1,7 +1,7 @@
-import maintananceImage from "../assets/lawn.jpg";
-import powerWash from "../assets/powerwash.jpg";
-import haulingImage from "../assets/haul.jpg";
-import fallImage from "../assets/seasonal.jpg";
+import maintananceImage from "../assets/lawn.webp";
+import powerWash from "../assets/powerwash.webp";
+import haulingImage from "../assets/haul.webp";
+import fallImage from "../assets/seasonal.webp";
 
 import { Link } from "react-router-dom";
 

@@ -1,19 +1,19 @@
 
 import { useNavigate } from "react-router-dom";
 
-import heroImage from "../assets/hero_home.jpg";
+import heroImage from "../assets/hero_home.webp";
 
-import beforeImage1 from "../assets/before_steps.jpg";
-import afterImage1 from "../assets/after_steps.jpg";
+import beforeImage1 from "../assets/before_steps.webp";
+import afterImage1 from "../assets/after_steps.webp";
 
-import beforeImage2 from "../assets/before_path_stone.jpg";
-import afterImage2 from "../assets/after_path_stone.jpg";
+import beforeImage2 from "../assets/before_path_stone.webp";
+import afterImage2 from "../assets/after_path_stone.webp";
 
-import beforeImage3 from "../assets/before_mulch.jpg";
-import afterImage3 from "../assets/after_mulch.jpg";
+import beforeImage3 from "../assets/before_mulch.webp";
+import afterImage3 from "../assets/after_mulch.webp";
 
-import beforeImage4 from "../assets/before_house_side.jpg";
-import afterImage4 from "../assets/after_house_side.jpg";
+import beforeImage4 from "../assets/before_house_side.webp";
+import afterImage4 from "../assets/after_house_side.webp";
 
 import {
     ChevronRight,
