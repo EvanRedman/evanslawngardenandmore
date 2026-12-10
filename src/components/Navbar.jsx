@@ -8,6 +8,7 @@ function Navbar() {
 
     const activeLinkClass = "aria-[current=page]:underline underline-offset-[6px] decoration-2";
     const linkClass = `text-white hover:text-[var(--text-hover)] transition ${activeLinkClass}`;
+    const contactLinkClass = "inline-flex items-center rounded-xl bg-[var(--secondarygreen)] px-6 text-sm font-semibold text-white transition-colors hover:bg-[var(--hovergreen)] aria-[current=page]:bg-[#347c5b] aria-[current=page]:hover:bg-[var(--hovergreen)]";
 
     return (
         <nav className="relative z-50 h-[70px] w-full px-6 md:px-16 lg:px-24 xl:px-32 flex items-center justify-between bg-[var(--maingreen)]">
@@ -62,7 +63,7 @@ function Navbar() {
 
                 <NavLink
                     to="/contact"
-                    className={`inline-flex items-center gap-2 bg-[var(--secondarygreen)] hover:bg-[var(--hovergreen)] text-white font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm text-nowrap ${activeLinkClass}`}
+                    className={`${contactLinkClass} py-3.5 text-nowrap`}
                 >
                     Contact us
                 </NavLink>
@@ -123,7 +124,7 @@ function Navbar() {
                             <NavLink
                                 to="/contact"
                                 onClick={() => setOpen(false)}
-                                className={`inline-flex items-center bg-[var(--secondarygreen)] hover:bg-[var(--hovergreen)] text-white font-semibold text-sm px-6 h-11 rounded-xl transition-colors ${activeLinkClass}`}
+                                className={`${contactLinkClass} h-11`}
                             >
                                 Contact us
                             </NavLink>
