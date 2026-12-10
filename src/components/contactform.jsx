@@ -110,7 +110,7 @@ export default function ContactForm() {
 
     return (
         <section
-            className="min-h-[85vh] bg-stone-50 dark:bg-[#0a1209] pt-8 sm:pt-12 pb-20"
+            className="min-h-[85vh] bg-page pt-8 sm:pt-12 pb-20"
             style={{ fontFamily: "'DM Sans', sans-serif" }}
         >
             <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -118,12 +118,11 @@ export default function ContactForm() {
                 {/* Page heading */}
                 <div className="text-center mb-12 sm:mb-16">
                     <h1
-                        className="text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 dark:text-stone-50 mt-4"
-                        style={{ fontFamily: "'Fraunces', serif" }}
+                        className="page-title text-stone-900 dark:text-stone-50 mt-4"
                     >
                         Let's Get in Touch About
                         <br />
-                        <span className="text-[var(--secondarygreen)] dark:text-green-400">
+                        <span className="text-green-800 dark:text-green-400">
                             Your Property.
                         </span>
                     </h1>

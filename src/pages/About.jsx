@@ -46,20 +46,17 @@ function About() {
                 <div className="absolute inset-0 bg-gradient-to-b from-green-950/60 to-green-950/80" />
 
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
-                    <h1 className="text-4xl sm:text-5xl font-bold">
+                    <h1 className="page-title">
                         About Redman Landscaping
                     </h1>
                 </div>
             </div>
 
             {/* Personal Story */}
-            <section className="py-16 sm:py-20 bg-[#f8f5f0] dark:bg-[#0f1a14]">
+            <section className="py-16 sm:py-20 bg-page">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6">
 
-                    <h2
-                        className="text-3xl sm:text-4xl font-bold text-stone-900 dark:text-stone-50 mb-8"
-                        style={{ fontFamily: "'Fraunces', serif" }}
-                    >
+                    <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 dark:text-stone-50 mb-8">
                         A Different Kind of Landscaping
                     </h2>
 
@@ -139,7 +136,7 @@ function About() {
                         {/* Signature */}
                         <p
                             className="text-green-900 dark:text-green-300 text-xl italic pt-3"
-                            style={{ fontFamily: "'Fraunces', serif" }}
+                            style={{ fontFamily: "var(--heading)" }}
                         >
                             — Evan Redman, Owner
                         </p>
@@ -157,7 +154,6 @@ function About() {
 
                     <h2
                         className="text-3xl sm:text-4xl font-bold text-stone-900 dark:text-stone-50 text-center mb-10"
-                        style={{ fontFamily: "'Fraunces', serif" }}
                     >
                         Rooted in Care, Connection, and Stewardship
                     </h2>
@@ -202,7 +198,6 @@ function About() {
 
                         <h3
                             className="text-xl sm:text-2xl font-bold text-green-900 dark:text-green-300 pt-5"
-                            style={{ fontFamily: "'Fraunces', serif" }}
                         >
                             A business built around service.
                         </h3>
@@ -234,7 +229,6 @@ function About() {
 
                         <h3
                             className="text-xl sm:text-2xl font-bold text-green-900 dark:text-green-300 pt-5"
-                            style={{ fontFamily: "'Fraunces', serif" }}
                         >
                             Our guiding principle.
                         </h3>
@@ -253,7 +247,7 @@ function About() {
                         <blockquote className="my-8 py-6 px-6 sm:px-8 border-l-4 border-green-700 dark:border-green-500 bg-[#f8f5f0] dark:bg-[#1b2b20] rounded-r-xl">
                             <p
                                 className="text-xl sm:text-2xl italic leading-relaxed text-green-900 dark:text-green-200"
-                                style={{ fontFamily: "'Fraunces', serif" }}
+                                style={{ fontFamily: "var(--heading)" }}
                             >
                                 Does this action increase care, connection,
                                 beauty, honesty, stewardship, and service?
@@ -292,7 +286,6 @@ function About() {
                     <div className="text-center mb-12">
                         <h2
                             className="text-3xl sm:text-4xl font-bold text-white"
-                            style={{ fontFamily: "'Fraunces', serif" }}
                         >
                             Our Values
                         </h2>
@@ -311,7 +304,6 @@ function About() {
 
                                 <h3
                                     className="font-bold text-stone-900 dark:text-stone-50 text-xl mb-3"
-                                    style={{ fontFamily: "'Fraunces', serif" }}
                                 >
                                     {title}
                                 </h3>

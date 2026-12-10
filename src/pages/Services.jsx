@@ -64,12 +64,12 @@ function Services() {
     ];
 
     return (
-        <section className="py-20 sm:py-24 bg-[#D1DBC8] dark:bg-[#0f1a14]">
+        <section className="py-20 sm:py-20 bg-page">
             <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 <div className="mb-14 text-center">
-                    <h2 className="text-4xl sm:text-5xl font-bold text-stone-900 dark:text-stone-50 mt-2">
+                    <h1 className="page-title text-stone-900 dark:text-stone-50 mt-2">
                         Click to learn about our services
-                    </h2>
+                    </h1>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-5">
@@ -91,9 +91,9 @@ function Services() {
                                     </div>
                                 </div>
                                 <div className="p-6">
-                                    <h3 className="text-xl font-bold text-stone-900 dark:text-stone-50 mb-2">
+                                    <h2 className="text-xl font-bold text-stone-900 dark:text-stone-50 mb-2">
                                         {title}
-                                    </h3>
+                                    </h2>
                                     <p className="text-stone-500 dark:text-stone-400 text-sm leading-relaxed">{summary}</p>
                                 </div>
                             </div>

@@ -75,19 +75,12 @@ function Home() {
 
                         <h1
                             className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.08] mb-6"
-                            style={{
-                                fontFamily: "'var(--heading)', serif",
-                                fontOpticalSizing: "auto",
-                            }}
                         >
                             Evan's Lawn, Garden, and More
                         </h1>
 
                         <p
                             className="text-stone-300 text-lg sm:text-xl mb-9 leading-relaxed max-w-lg"
-                            style={{
-                                fontFamily: "'var(--sans)', sans-serif",
-                            }}
                         >
                             Sustainable and Local Property Care
                             for outdoor spaces across the community.
@@ -97,9 +90,6 @@ function Home() {
                             <button
                                 onClick={() => navigate("/contact")}
                                 className="inline-flex items-center gap-2 bg-[var(--secondarygreen)] hover:bg-[var(--hovergreen)] text-white font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm"
-                                style={{
-                                    fontFamily: "'var(--sans)', sans-serif",
-                                }}
                             >
                                 Contact us
                                 <ChevronRight className="w-4 h-4" />
@@ -132,9 +122,6 @@ function Home() {
                             uppercase
                             whitespace-nowrap
                         "
-                        style={{
-                            fontFamily: "'var(--sans)', sans-serif",
-                        }}
                     >
                         See Our Work
                     </span>
@@ -154,7 +141,7 @@ function Home() {
             {/* BEFORE AND AFTER GALLERY */}
             <section
                 id="gallery"
-                className="py-20 sm:py-24 bg-white dark:bg-[#0a1209] scroll-mt-0"
+                className="py-20 sm:py-24 bg-page scroll-mt-0"
             >
                 <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
@@ -162,9 +149,6 @@ function Home() {
                     <div className="mb-14 text-center">
                         <h2
                             className="text-4xl sm:text-5xl font-bold text-black dark:text-stone-50 mt-2"
-                            style={{
-                                fontFamily: "'var(--heading)', serif",
-                            }}
                         >
                             Before and After
                         </h2>

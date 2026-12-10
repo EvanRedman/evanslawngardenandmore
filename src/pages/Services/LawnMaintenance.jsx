@@ -181,7 +181,7 @@ function PlanCard({ plan, index }) {
 
 function LawnMaintenance() {
     return (
-        <main className="bg-[#f8f5f0] dark:bg-[#0f1a14] min-h-screen">
+        <main className="bg-page min-h-screen">
             {/* Header */}
             <section className="relative overflow-hidden pt-6 pb-10 sm:pt-8 sm:pb-12">
                 <div className="absolute inset-x-0 bottom-0 h-full opacity-50 dark:opacity-10 pointer-events-none">
@@ -198,7 +198,7 @@ function LawnMaintenance() {
                     </Link>
 
                     <div className="mt-6">
-                        <h1 className="text-3xl sm:text-4xl font-bold text-stone-900 dark:text-stone-50">
+                        <h1 className="page-title text-stone-900 dark:text-stone-50">
                             Four levels of lawn care.
                         </h1>
 
@@ -214,7 +214,7 @@ function LawnMaintenance() {
             {/* Maintenance tiers */}
             <section
                 id="plans"
-                className="relative w-full bg-[#c4d2c3] dark:bg-[#0f1a14] scroll-mt-8"
+                className="relative w-full bg-page scroll-mt-8"
             >
                 <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 pb-24">
 
@@ -229,7 +229,7 @@ function LawnMaintenance() {
                                     className="relative lg:pl-14"
                                 >
                                     {/* Trail marker */}
-                                    <div className="hidden lg:flex absolute left-0 top-8 w-10 h-10 rounded-full border-4 border-[#b9d0bd] dark:border-[#0f1a14] bg-green-800 text-white items-center justify-center text-xs font-bold z-10">
+                                    <div className="hidden lg:flex absolute left-0 top-8 w-10 h-10 rounded-full border-4 border-[var(--bg)] bg-green-800 text-white items-center justify-center text-xs font-bold z-10">
                                         {index + 1}
                                     </div>
 

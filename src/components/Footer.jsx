@@ -12,7 +12,7 @@ function Footer() {
             <div className="max-w-6xl mx-auto">
                 <a
                     className="inline-block text-2xl sm:text-3xl font-bold tracking-tight transition-colors"
-                    style={{ fontFamily: "'Fraunces', serif" }}
+                    style={{ fontFamily: "var(--heading)" }}
                 >
                     Evan's Lawn, Garden, and More
                 </a>

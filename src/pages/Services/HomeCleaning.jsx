@@ -39,7 +39,7 @@ const SERVICES = [
 
 function HomeCleaning() {
     return (
-        <main className="bg-[#f8f5f0] dark:bg-[#0f1a14] min-h-screen">
+        <main className="bg-page min-h-screen">
             <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-20">
                 {/* Back link */}
                 <Link
@@ -52,7 +52,7 @@ function HomeCleaning() {
 
                 {/* Header */}
                 <div className="mt-10 mb-12">
-                    <h1 className="text-4xl sm:text-5xl font-bold text-stone-900 dark:text-stone-50">
+                    <h1 className="page-title text-stone-900 dark:text-stone-50">
                         Walls, Windows & Roof
                     </h1>
 
