@@ -68,7 +68,7 @@ function About() {
                                 <img
                                     src={aboutUs}
                                     alt="Evan Redman, owner"
-                                    className="w-full aspect-[4/5] object-cover"
+                                    className="w-full aspect-[4/5] object-cover origin-bottom scale-y-[1.005]"
                                 />
                             </div>
                         </div>
