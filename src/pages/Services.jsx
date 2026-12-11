@@ -64,10 +64,10 @@ function Services() {
     ];
 
     return (
-        <section className="py-20 sm:py-20 bg-page">
+        <section className="pt-12 sm:pt-16 pb-20 bg-page">
             <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 <div className="mb-14 text-center">
-                    <h1 className="page-title text-stone-900 dark:text-stone-50 mt-2">
+                    <h1 className="page-title text-stone-900 dark:text-stone-50">
                         Click to learn about our services
                     </h1>
                 </div>

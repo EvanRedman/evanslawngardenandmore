@@ -36,7 +36,7 @@ function About() {
     return (
         <main>
             {/* Banner */}
-            <div className="relative h-64 sm:h-72 overflow-hidden">
+            <div className="relative overflow-hidden">
                 <img
                     src={heroImage}
                     alt="Mountain landscape in the Pacific Northwest"
@@ -45,7 +45,7 @@ function About() {
 
                 <div className="absolute inset-0 bg-gradient-to-b from-green-950/60 to-green-950/80" />
 
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
+                <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 text-white text-center">
                     <h1 className="page-title">
                         About Redman Landscaping
                     </h1>
@@ -53,7 +53,7 @@ function About() {
             </div>
 
             {/* Personal Story */}
-            <section className="py-16 sm:py-20 bg-page">
+            <section className="pt-8 sm:pt-10 pb-16 sm:pb-20 bg-page">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6">
 
                     <h2 className="text-3xl sm:text-4xl font-bold text-stone-900 dark:text-stone-50 mb-8">
