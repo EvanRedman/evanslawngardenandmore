@@ -11,6 +11,7 @@ import layeredPlanting from "../../assets/garden-layered-planting.webp";
 export const additionalServices = [
     {
         link: "/services/garden-design",
+        group: "lawn-and-garden",
         icon: Flower2,
         img: gardenPhoto.src,
         alt: gardenPhoto.alt,
@@ -44,6 +45,7 @@ export const additionalServices = [
     },
     {
         link: "/services/tree-work",
+        group: "lawn-and-garden",
         icon: TreeDeciduous,
         img: treePhoto.src,
         alt: treePhoto.alt,
@@ -63,6 +65,7 @@ export const additionalServices = [
     },
     {
         link: "/services/pruning-and-shrub-care",
+        group: "lawn-and-garden",
         icon: Scissors,
         img: pruningImage,
         alt: "Freshly trimmed shrubs beside a house",
@@ -82,6 +85,7 @@ export const additionalServices = [
     },
     {
         link: "/services/painting",
+        group: "home-care",
         icon: PaintRoller,
         img: paintingImage,
         alt: "Blue exterior siding and white trim on a house",
@@ -100,6 +104,7 @@ export const additionalServices = [
     },
     {
         link: "/services/invasive-species-removal",
+        group: "cleanup-and-removal",
         icon: Shovel,
         img: clearingImage,
         alt: "Overgrowth being cut back from a stone retaining wall",
