@@ -13,7 +13,7 @@ import {
 const SERVICES = [
     {
         icon: House,
-        title: "Exterior Wall Cleaning",
+        title: "Siding & Exterior Wall Cleaning",
         description:
             "Remove dirt, grime, and buildup from your home's exterior to keep it looking clean and well maintained.",
     },
@@ -54,7 +54,7 @@ function HomeCleaning() {
                 {/* Header */}
                 <div className="mt-10 mb-12">
                     <h1 className="page-title text-stone-900 dark:text-stone-50">
-                        Walls, Windows & Roof
+                        Exterior Cleaning
                     </h1>
 
                     <p className="text-stone-600 dark:text-stone-400 mt-4 max-w-2xl leading-relaxed">
@@ -90,7 +90,7 @@ function HomeCleaning() {
 
                 <section className="mt-12">
                     <h2 className="mb-6 text-3xl font-bold text-stone-900 dark:text-stone-50">Before and after</h2>
-                    <BeforeAfterGallery projectIds={["roof"]} />
+                    <BeforeAfterGallery projectIds={["roof", "house_side"]} />
                 </section>
 
                 {/* Contact */}

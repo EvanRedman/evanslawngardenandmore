@@ -1,5 +1,7 @@
 
 import { Link } from "react-router-dom";
+import ServiceHeader from "../../components/ServiceHeader";
+import { haulingPhoto } from "./servicePhotos";
 import {
     ArrowLeft,
     ArrowRight,
@@ -49,20 +51,13 @@ function Hauling() {
                     All Services
                 </Link>
 
-                {/* Header */}
-                <div className="mt-10 mb-12">
-                    <h1 className="page-title text-stone-900 dark:text-stone-50">
-                        Hauling & Removal
-                    </h1>
-
-                    <p className="text-stone-600 dark:text-stone-400 mt-4 max-w-2xl leading-relaxed">
-                        From piles of yard debris to unwanted landscaping
-                        materials, we take care of the heavy lifting.
-                        Our hauling and removal services help you reclaim
-                        your outdoor space without the hassle of cleanup
-                        and disposal.
-                    </p>
-                </div>
+                <ServiceHeader photo={haulingPhoto} title="Hauling & Removal">
+                    From piles of yard debris to unwanted landscaping
+                    materials, we take care of the heavy lifting.
+                    Our hauling and removal services help you reclaim
+                    your outdoor space without the hassle of cleanup
+                    and disposal.
+                </ServiceHeader>
 
                 {/* Services */}
                 <div className="grid sm:grid-cols-2 gap-5">

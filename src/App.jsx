@@ -9,6 +9,8 @@ import ServiceHome from './pages/Services/HomeCleaning'
 import ServiceSeasonal from './pages/Services/SeasonalCare'
 import ServiceHaul from './pages/Services/Hauling'
 import Contact from './pages/Contact'
+import ServiceDetail from './pages/Services/ServiceDetail'
+import { additionalServices } from './pages/Services/additionalServices'
 
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -31,6 +33,9 @@ function App() {
                 <Route path="/services/home" element={<ServiceHome />} />
                 <Route path="/services/seasonal" element={<ServiceSeasonal />} />
                 <Route path="/services/haul" element={<ServiceHaul />} />
+                {additionalServices.map((service) => (
+                    <Route key={service.link} path={service.link} element={<ServiceDetail service={service} />} />
+                ))}
                 <Route path="/contact" element={<Contact />} />
             </Routes>
 

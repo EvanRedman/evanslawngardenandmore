@@ -1,26 +1,12 @@
 import maintananceImage from "../assets/lawn.webp";
 import powerWash from "../assets/powerwash.webp";
-import haulingImage from "../assets/haul.webp";
 import fallImage from "../assets/seasonal.webp";
 
 import { Link } from "react-router-dom";
 
-import {
-    Phone,
-    Mail,
-    Sun,
-    Moon,
-    Menu,
-    X,
-    Star,
-    Leaf,
-    Shovel,
-    PaintRoller,
-    ChevronRight,
-    MapPin,
-    Clock,
-    Stone,
-} from "lucide-react";
+import { Leaf, Shovel, Droplets, Stone } from "lucide-react";
+import { additionalServices } from "./Services/additionalServices";
+import { haulingPhoto } from "./Services/servicePhotos";
 
 function Services() {
     const SERVICES = [
@@ -39,16 +25,16 @@ function Services() {
             summary:
                 "Helping you stay on top of leaves and other seasonal cleanup so your yard is ready for whatever the Pacific Northwest weather brings.",
             img: fallImage,
-            alt: "Landscaper hauling yard debris in a wheelbarrow during a yard makeover",
+            alt: "Fallen leaves covering a lawn beside a row of trimmed shrubs",
             link: "/services/seasonal",
         },
         {
-            icon: PaintRoller,
-            title: "Walls, Windows, and Roof",
+            icon: Droplets,
+            title: "Exterior Cleaning",
             summary:
-                "Exterior cleaning for walls, windows, roofs, and walkways to keep your property looking fresh and well-maintained year-round.",
+                "Window, siding, roof, and gutter cleaning, plus pressure washing for outdoor surfaces.",
             img: powerWash,
-            alt: "Pressure washing, painting, ",
+            alt: "",
             link: "/services/home",
         },
         {
@@ -56,11 +42,11 @@ function Services() {
             title: "Hauling and Removal",
             summary:
                 "Hauling away yard waste, branches, old landscaping materials, and other unwanted debris to help clear up your outdoor space without the hassle.",
-            img: haulingImage,
-            alt: "Manicured lawn with tidy flower beds and mature trees",
+            img: haulingPhoto.src,
+            alt: haulingPhoto.alt,
             link: "/services/haul",
         },
-
+        ...additionalServices,
     ];
 
     return (
@@ -72,23 +58,30 @@ function Services() {
                     </h1>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-4 gap-5">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {SERVICES.map(({ icon: Icon, title, summary, img, alt, link }) => (
-                        <Link to={link} >
+                        <Link key={title} to={link} className="flex">
                             <div
-                                key={title}
-                                className="group bg-white dark:bg-[#162010] rounded-2xl overflow-hidden border-4 border-white dark:border-green-950 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                                className="group w-full bg-white dark:bg-[#162010] rounded-2xl overflow-hidden border-4 border-white dark:border-green-950 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                             >
                                 <div className="relative h-48 bg-green-100 dark:bg-green-950 overflow-hidden">
-                                    <img
-                                        src={img}
-                                        alt={alt}
-                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-                                    <div className="absolute top-3 left-3 w-9 h-9 bg-white dark:bg-[#0f1a14] rounded-lg flex items-center justify-center shadow-sm">
-                                        <Icon className="w-4 h-4 text-green-700 dark:text-green-400" />
-                                    </div>
+                                    {img ? (
+                                        <>
+                                            <img
+                                                src={img}
+                                                alt={alt}
+                                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                            />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+                                            <div className="absolute top-3 left-3 grid h-9 w-9 place-items-center rounded-lg bg-white shadow-sm dark:bg-[#0f1a14]">
+                                                <Icon aria-hidden="true" className="w-4 h-4 text-green-700 dark:text-green-400" />
+                                            </div>
+                                        </>
+                                    ) : (
+                                        <div className="grid h-full place-items-center bg-gradient-to-br from-green-100 to-stone-100 dark:from-green-950 dark:to-[#16251b]">
+                                            <Icon aria-hidden="true" className="h-14 w-14 text-green-800 dark:text-green-300" strokeWidth={1.4} />
+                                        </div>
+                                    )}
                                 </div>
                                 <div className="p-6">
                                     <h2 className="text-xl font-bold text-stone-900 dark:text-stone-50 mb-2">
