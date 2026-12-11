@@ -66,6 +66,13 @@ function Home() {
                                 Contact us
                                 <ChevronRight className="w-4 h-4" />
                             </Link>
+                            <Link
+                                to="/services"
+                                className="inline-flex items-center gap-2 rounded-xl border border-white/80 bg-stone-950/30 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-green-950"
+                            >
+                                Browse our services
+                                <ChevronRight aria-hidden="true" className="w-4 h-4" />
+                            </Link>
                         </div>
 
                     </div>
@@ -134,17 +141,17 @@ function Home() {
 
                     <div className="mt-12 flex flex-wrap justify-center gap-4">
                         <Link
-                            to="/gallery"
-                            className="inline-flex items-center gap-2 rounded-xl border border-green-800 px-6 py-3.5 text-sm font-semibold text-green-900 transition-colors hover:bg-green-100 dark:border-green-400 dark:text-green-300 dark:hover:bg-green-950"
-                        >
-                            See more photos
-                            <ChevronRight aria-hidden="true" className="w-4 h-4" />
-                        </Link>
-                        <Link
                             to="/contact"
                             className="inline-flex items-center gap-2 rounded-xl bg-[var(--secondarygreen)] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--hovergreen)]"
                         >
                             Contact us
+                            <ChevronRight aria-hidden="true" className="w-4 h-4" />
+                        </Link>
+                        <Link
+                            to="/gallery"
+                            className="inline-flex items-center gap-2 rounded-xl border border-green-800 px-6 py-3.5 text-sm font-semibold text-green-900 transition-colors hover:bg-green-100 dark:border-green-400 dark:text-green-300 dark:hover:bg-green-950"
+                        >
+                            See more photos
                             <ChevronRight aria-hidden="true" className="w-4 h-4" />
                         </Link>
                     </div>
