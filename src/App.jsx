@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 
 import Home from './pages/Home'
+import Gallery from './pages/Gallery'
 import About from './pages/About'
 import Services from './pages/Services'
 import ServiceLawn from './pages/Services/LawnMaintenance'
@@ -23,6 +24,7 @@ function App() {
 
             <Routes>
                 <Route path="/" element={<Home />} />
+                <Route path="/gallery" element={<Gallery />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/services" element={<Services />} />
                 <Route path="/services/lawncare" element={<ServiceLawn />} />

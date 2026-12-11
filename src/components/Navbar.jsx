@@ -33,8 +33,8 @@ function Navbar() {
             </Link>
 
             {/* Desktop navigation */}
-            <div className="hidden md:flex items-center gap-5 lg:gap-10 ml-auto">
-                <ul className="flex items-center gap-5 lg:gap-10 list-none p-0 m-0 text-white">
+            <div className="hidden md:flex items-center gap-5 xl:gap-10 ml-auto">
+                <ul className="flex items-center gap-5 xl:gap-10 list-none p-0 m-0 text-white">
                     <li>
                         <NavLink
                             className={linkClass}
@@ -49,6 +49,14 @@ function Navbar() {
                             to="/services"
                         >
                             Services
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink
+                            className={linkClass}
+                            to="/gallery"
+                        >
+                            Gallery
                         </NavLink>
                     </li>
                     <li>
@@ -100,6 +108,15 @@ function Navbar() {
                                 to="/services"
                             >
                                 Services
+                            </NavLink>
+                        </li>
+                        <li>
+                            <NavLink
+                                onClick={() => setOpen(false)}
+                                className={`block ${linkClass}`}
+                                to="/gallery"
+                            >
+                                Gallery
                             </NavLink>
                         </li>
                         <li>

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import BeforeAfterGallery from "../../components/BeforeAfterGallery";
 import {
     ArrowLeft,
     ArrowRight,
@@ -284,6 +285,11 @@ function LawnMaintenance() {
                         ))}
                     </div>
                 </div>
+            </section>
+
+            <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
+                <h2 className="mb-6 text-3xl font-bold text-stone-900 dark:text-stone-50">Before and after</h2>
+                <BeforeAfterGallery projectIds={["mulch"]} />
             </section>
 
             {/* CTA */}

@@ -1,5 +1,6 @@
 
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import BeforeAfterGallery from "../components/BeforeAfterGallery";
 
 import heroSmall from "../assets/hero_home-768.webp";
 import heroMedium from "../assets/hero_home-1200.webp";
@@ -10,29 +11,10 @@ import {
     ChevronDown,
 } from "lucide-react";
 
-const galleryImages = import.meta.glob("../assets/{before,after}_*-{480,1080}.webp", {
-    eager: true,
-    import: "default",
-});
-const gallerySizes = "(min-width: 1152px) 542px, (min-width: 640px) calc(50vw - 34px), calc(50vw - 22px)";
 const heroSizes = "max(100vw, calc((100svh - 80px) * 1.5))";
-
-const GALLERY_PAIRS = [
-    { name: "steps", label: "Steps" },
-    { name: "path_stone", label: "Stone Path" },
-    { name: "mulch", label: "Mulch" },
-    { name: "house_side", label: "House Side" },
-];
-
-function gallerySources(name) {
-    const small = galleryImages[`../assets/${name}-480.webp`];
-    const large = galleryImages[`../assets/${name}-1080.webp`];
-    return { src: large, srcSet: `${small} 480w, ${large} 1080w`, sizes: gallerySizes };
-}
+const featuredProjects = ["steps", "path_stone", "mulch", "house_side"];
 
 function Home() {
-    const navigate = useNavigate();
-
     const scrollToGallery = () => {
         document.getElementById("gallery")?.scrollIntoView({
             behavior: "smooth",
@@ -77,13 +59,13 @@ function Home() {
                         </p>
 
                         <div className="flex flex-wrap gap-3">
-                            <button
-                                onClick={() => navigate("/contact")}
+                            <Link
+                                to="/contact"
                                 className="inline-flex items-center gap-2 bg-[var(--secondarygreen)] hover:bg-[var(--hovergreen)] text-white font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm"
                             >
                                 Contact us
                                 <ChevronRight className="w-4 h-4" />
-                            </button>
+                            </Link>
                         </div>
 
                     </div>
@@ -148,44 +130,23 @@ function Home() {
                         </p>
                     </div>
 
-                    {/* Gallery image pairs */}
-                    <div className="flex flex-col gap-10">
-                        {GALLERY_PAIRS.map(({ name, label }) => (
-                            <div key={name}>
+                    <BeforeAfterGallery projectIds={featuredProjects} />
 
-                                <div className="grid grid-cols-2 gap-3 sm:gap-5">
-
-                                    {/* Before image */}
-                                    <div className="relative rounded-2xl overflow-hidden bg-stone-200 dark:bg-stone-800 aspect-[4/3]">
-                                        <img
-                                            {...gallerySources(`before_${name}`)}
-                                            alt={`Before: ${label}`}
-                                            loading="lazy"
-                                            className="w-full h-full object-cover"
-                                        />
-
-                                        <span className="absolute top-2.5 left-2.5 bg-stone-900/75 text-white text-xs font-bold px-3 py-1 rounded-lg backdrop-blur-sm tracking-wide">
-                                            Before
-                                        </span>
-                                    </div>
-
-                                    {/* After image */}
-                                    <div className="relative rounded-2xl overflow-hidden bg-green-200 dark:bg-green-950 aspect-[4/3]">
-                                        <img
-                                            {...gallerySources(`after_${name}`)}
-                                            alt={`After: ${label}`}
-                                            loading="lazy"
-                                            className="w-full h-full object-cover"
-                                        />
-
-                                        <span className="absolute top-2.5 left-2.5 bg-[var(--secondarygreen)] text-white text-xs font-bold px-3 py-1 rounded-lg backdrop-blur-sm tracking-wide">
-                                            After
-                                        </span>
-                                    </div>
-
-                                </div>
-                            </div>
-                        ))}
+                    <div className="mt-12 flex flex-wrap justify-center gap-4">
+                        <Link
+                            to="/gallery"
+                            className="inline-flex items-center gap-2 rounded-xl border border-green-800 px-6 py-3.5 text-sm font-semibold text-green-900 transition-colors hover:bg-green-100 dark:border-green-400 dark:text-green-300 dark:hover:bg-green-950"
+                        >
+                            See more photos
+                            <ChevronRight aria-hidden="true" className="w-4 h-4" />
+                        </Link>
+                        <Link
+                            to="/contact"
+                            className="inline-flex items-center gap-2 rounded-xl bg-[var(--secondarygreen)] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--hovergreen)]"
+                        >
+                            Contact us
+                            <ChevronRight aria-hidden="true" className="w-4 h-4" />
+                        </Link>
                     </div>
 
                 </div>
