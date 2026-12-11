@@ -2,6 +2,7 @@ import {
     SiInstagram,
 } from "@icons-pack/react-simple-icons";
 import { Mail } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function Footer() {
     const linkClass =
@@ -28,13 +29,13 @@ function Footer() {
                         <span>@evanslawngardenandmore</span>
                     </a>
 
-                    <a
-                        href="mailto:evanslawnandgardens@gmail.com"
+                    <Link
+                        to="/contact"
                         className={linkClass}
                     >
-                        <Mail size={19} />
+                        <Mail aria-hidden="true" size={19} />
                         <span>evanslawnandgardens@gmail.com</span>
-                    </a>
+                    </Link>
                 </div>
 
                 <div className="border-t border-white/10 mt-8" />
