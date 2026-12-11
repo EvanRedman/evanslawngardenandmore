@@ -1,8 +1,17 @@
 
+import { Buffer } from "node:buffer";
 import { Resend } from "resend";
+import { maxPhotoBytes, photoExtensions } from "../../src/contact-photo.js";
 
 const BUSINESS_EMAIL = "evanslawnandgardens@gmail.com";
 const FROM_EMAIL = "onboarding@resend.dev";
+const maxEncodedPhotoLength = Math.ceil(maxPhotoBytes / 3) * 4;
+const photoSignatures = {
+    "image/jpeg": (bytes) => bytes.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff])),
+    "image/png": (bytes) => bytes.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex")),
+    "image/webp": (bytes) => bytes.toString("ascii", 0, 4) === "RIFF"
+        && bytes.toString("ascii", 8, 12) === "WEBP",
+};
 
 // Escape user input before inserting it into HTML
 function escapeHtml(value) {
@@ -32,7 +41,7 @@ export default async (request) => {
             );
         }
 
-        if (rawBody.length > 10000) {
+        if (rawBody.length > maxEncodedPhotoLength + 10_000) {
             return Response.json(
                 { error: "Submission too large" },
                 { status: 413 }
@@ -57,7 +66,11 @@ export default async (request) => {
             );
         }
 
-        const { name, email, question, website } = data;
+        const { name, email, question, website, photo } = data;
+
+        if (photo === undefined && rawBody.length > 10_000) {
+            return Response.json({ error: "Submission too large" }, { status: 413 });
+        }
 
         // Honeypot spam protection
         if (website) {
@@ -83,6 +96,32 @@ export default async (request) => {
                 { error: "Please complete all fields correctly." },
                 { status: 400 }
             );
+        }
+
+        let attachments;
+        if (photo !== undefined) {
+            if (!photo || !Object.hasOwn(photoExtensions, photo.type) || typeof photo.content !== "string") {
+                return Response.json({ error: "Please choose a JPG, PNG, or WebP photo." }, { status: 400 });
+            }
+
+            if (photo.content.length > maxEncodedPhotoLength) {
+                return Response.json({ error: "Please choose a photo under 4 MB." }, { status: 413 });
+            }
+
+            const bytes = Buffer.from(photo.content, "base64");
+            if (bytes.length > maxPhotoBytes) {
+                return Response.json({ error: "Please choose a photo under 4 MB." }, { status: 413 });
+            }
+
+            if (bytes.toString("base64") !== photo.content || !photoSignatures[photo.type](bytes)) {
+                return Response.json({ error: "We couldn’t read that photo. Please choose another." }, { status: 400 });
+            }
+
+            attachments = [{
+                filename: `property-photo.${photoExtensions[photo.type]}`,
+                content: photo.content,
+                contentType: photo.type,
+            }];
         }
 
         if (!process.env.RESEND_API_KEY) {
@@ -185,6 +224,7 @@ ${quotedInquiry}
         const { data: emailData, error } = await resend.emails.send({
             from: FROM_EMAIL,
             to: BUSINESS_EMAIL,
+            attachments,
 
             // Keep normal Reply functionality
             replyTo: customerEmail,

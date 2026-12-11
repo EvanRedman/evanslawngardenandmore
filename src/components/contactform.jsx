@@ -1,13 +1,15 @@
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
     ArrowRight,
     CheckCircle2,
     AlertCircle,
+    ImagePlus,
     Mail,
     MessageSquare,
     User,
 } from "lucide-react";
+import { maxPhotoBytes, photoExtensions } from "../contact-photo";
 
 const initialForm = {
     name: "",
@@ -16,11 +18,49 @@ const initialForm = {
     website: "",
 };
 
+function readPhoto(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve({
+            type: file.type,
+            content: reader.result.split(",")[1],
+        });
+        reader.onerror = reader.onabort = () => {
+            reject(new Error("We couldn’t read that photo. Please choose it again."));
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
 export default function ContactForm() {
     const [form, setForm] = useState(initialForm);
     const [status, setStatus] = useState("");
     const [statusType, setStatusType] = useState("");
     const [loading, setLoading] = useState(false);
+    const [photo, setPhoto] = useState(null);
+    const [photoError, setPhotoError] = useState("");
+    const photoInput = useRef(null);
+
+    const choosePhoto = (files) => {
+        const [file] = files;
+        if (!file || loading) return;
+
+        if (files.length > 1) {
+            setPhotoError("Please add one photo at a time.");
+        } else if (!Object.hasOwn(photoExtensions, file.type) || file.size === 0) {
+            setPhotoError("Please choose a JPG, PNG, or WebP photo.");
+        } else if (file.size > maxPhotoBytes) {
+            setPhotoError("This photo is larger than 4 MB. Please choose a smaller one.");
+        } else {
+            setPhoto(file);
+            setPhotoError("");
+        }
+    };
+
+    const handlePhotoDrop = (e) => {
+        e.preventDefault();
+        choosePhoto(e.dataTransfer.files);
+    };
 
     const handleChange = (e) => {
         setForm((prev) => ({
@@ -36,12 +76,13 @@ export default function ContactForm() {
         setStatusType("");
 
         try {
+            const submission = photo ? { ...form, photo: await readPhoto(photo) } : form;
             const response = await fetch("/api/contact", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify(form),
+                body: JSON.stringify(submission),
             });
 
             // Safely read response, even when empty
@@ -82,6 +123,8 @@ export default function ContactForm() {
             setStatus(data.message || "Your message was sent!");
             setStatusType("success");
             setForm(initialForm);
+            setPhoto(null);
+            setPhotoError("");
 
         } catch (error) {
             console.error("Contact form error:", error);
@@ -226,6 +269,66 @@ export default function ContactForm() {
                                         className={`${inputClasses} resize-y`}
                                         required
                                     />
+                                </div>
+
+                                <div
+                                    role="group"
+                                    aria-labelledby="photo-label"
+                                    onDragOver={(e) => {
+                                        e.preventDefault();
+                                        e.dataTransfer.dropEffect = loading ? "none" : "copy";
+                                    }}
+                                    onDrop={handlePhotoDrop}
+                                    className="rounded-xl border-2 border-dashed border-stone-300 bg-stone-50 p-4 sm:p-5 dark:border-stone-600 dark:bg-stone-800/60"
+                                >
+                                    <p id="photo-label" className={labelClasses}>
+                                        <ImagePlus aria-hidden="true" className="w-4 h-4 text-green-700 dark:text-green-400" />
+                                        Add a photo (recommended)
+                                    </p>
+                                    <p id="photo-help" className="mb-3 text-sm text-stone-700 dark:text-stone-300">
+                                        Choose a photo from your device of your property/yard to get more personalized advice.
+                                    </p>
+                                    <input
+                                        ref={photoInput}
+                                        type="file"
+                                        hidden
+                                        accept={Object.keys(photoExtensions).join(",")}
+                                        disabled={loading}
+                                        onChange={(e) => {
+                                            choosePhoto(e.target.files);
+                                            e.target.value = "";
+                                        }}
+                                    />
+                                    <button
+                                        type="button"
+                                        aria-describedby="photo-help"
+                                        disabled={loading}
+                                        onClick={() => photoInput.current.click()}
+                                        className="min-h-11 rounded-lg bg-green-800 px-4 py-2 font-semibold text-white hover:bg-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 disabled:opacity-60"
+                                    >
+                                        {photo ? "Choose a different photo" : "Choose a photo"}
+                                    </button>
+                                    <p aria-live="polite" className="break-all text-sm text-stone-700 dark:text-stone-300">
+                                        {photo && <span className="mt-3 block">Selected photo: {photo.name}</span>}
+                                    </p>
+                                    {photo && (
+                                        <button
+                                            type="button"
+                                            disabled={loading}
+                                            onClick={() => {
+                                                setPhoto(null);
+                                                setPhotoError("");
+                                            }}
+                                            className="min-h-11 text-sm font-semibold text-green-800 underline dark:text-green-300 disabled:opacity-60"
+                                        >
+                                            Remove photo
+                                        </button>
+                                    )}
+                                    {photoError && (
+                                        <p role="alert" className="mt-2 text-sm text-red-700 dark:text-red-300">
+                                            {photoError}
+                                        </p>
+                                    )}
                                 </div>
 
                                 {/* Submission status */}
