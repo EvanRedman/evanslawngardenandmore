@@ -1,47 +1,34 @@
 
 import { useNavigate } from "react-router-dom";
 
-import heroImage from "../assets/hero_home.webp";
-
-import beforeImage1 from "../assets/before_steps.webp";
-import afterImage1 from "../assets/after_steps.webp";
-
-import beforeImage2 from "../assets/before_path_stone.webp";
-import afterImage2 from "../assets/after_path_stone.webp";
-
-import beforeImage3 from "../assets/before_mulch.webp";
-import afterImage3 from "../assets/after_mulch.webp";
-
-import beforeImage4 from "../assets/before_house_side.webp";
-import afterImage4 from "../assets/after_house_side.webp";
+import heroSmall from "../assets/hero_home-768.webp";
+import heroMedium from "../assets/hero_home-1200.webp";
+import heroLarge from "../assets/hero_home-1920.webp";
 
 import {
     ChevronRight,
     ChevronDown,
 } from "lucide-react";
 
+const galleryImages = import.meta.glob("../assets/{before,after}_*-{480,1080}.webp", {
+    eager: true,
+    import: "default",
+});
+const gallerySizes = "(min-width: 1152px) 542px, (min-width: 640px) calc(50vw - 34px), calc(50vw - 22px)";
+const heroSizes = "max(100vw, calc((100svh - 80px) * 1.5))";
+
 const GALLERY_PAIRS = [
-    {
-        before: beforeImage1,
-        after: afterImage1,
-        label: "Steps",
-    },
-    {
-        before: beforeImage2,
-        after: afterImage2,
-        label: "Stone Path",
-    },
-    {
-        before: beforeImage3,
-        after: afterImage3,
-        label: "Mulch",
-    },
-    {
-        before: beforeImage4,
-        after: afterImage4,
-        label: "House Side",
-    },
+    { name: "steps", label: "Steps" },
+    { name: "path_stone", label: "Stone Path" },
+    { name: "mulch", label: "Mulch" },
+    { name: "house_side", label: "House Side" },
 ];
+
+function gallerySources(name) {
+    const small = galleryImages[`../assets/${name}-480.webp`];
+    const large = galleryImages[`../assets/${name}-1080.webp`];
+    return { src: large, srcSet: `${small} 480w, ${large} 1080w`, sizes: gallerySizes };
+}
 
 function Home() {
     const navigate = useNavigate();
@@ -60,7 +47,10 @@ function Home() {
 
                 {/* Background image */}
                 <img
-                    src={heroImage}
+                    src={heroLarge}
+                    srcSet={`${heroSmall} 768w, ${heroMedium} 1200w, ${heroLarge} 1920w`}
+                    sizes={heroSizes}
+                    fetchPriority="high"
                     alt="Lawn and garden landscaping"
                     className="absolute inset-0 w-full h-full object-cover opacity-100"
                 />
@@ -160,15 +150,15 @@ function Home() {
 
                     {/* Gallery image pairs */}
                     <div className="flex flex-col gap-10">
-                        {GALLERY_PAIRS.map(({ before, after, label }, i) => (
-                            <div key={i}>
+                        {GALLERY_PAIRS.map(({ name, label }) => (
+                            <div key={name}>
 
                                 <div className="grid grid-cols-2 gap-3 sm:gap-5">
 
                                     {/* Before image */}
                                     <div className="relative rounded-2xl overflow-hidden bg-stone-200 dark:bg-stone-800 aspect-[4/3]">
                                         <img
-                                            src={before}
+                                            {...gallerySources(`before_${name}`)}
                                             alt={`Before: ${label}`}
                                             loading="lazy"
                                             className="w-full h-full object-cover"
@@ -182,7 +172,7 @@ function Home() {
                                     {/* After image */}
                                     <div className="relative rounded-2xl overflow-hidden bg-green-200 dark:bg-green-950 aspect-[4/3]">
                                         <img
-                                            src={after}
+                                            {...gallerySources(`after_${name}`)}
                                             alt={`After: ${label}`}
                                             loading="lazy"
                                             className="w-full h-full object-cover"
